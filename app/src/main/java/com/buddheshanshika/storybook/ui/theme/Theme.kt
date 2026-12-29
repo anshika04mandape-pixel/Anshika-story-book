@@ -1,4 +1,4 @@
-package com.example.storybook.ui.theme
+package com.buddheshanshika.storybook.ui.theme
 
 import android.app.Activity
 import android.os.Build

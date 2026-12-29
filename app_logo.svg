@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E0B36"/>
+      <stop offset="50%" stop-color="#3B1560"/>
+      <stop offset="100%" stop-color="#6B21A8"/>
+    </linearGradient>
+
+    <!-- Book Cover Gradient -->
+    <linearGradient id="coverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Left Page Gradient -->
+    <linearGradient id="leftPageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECE0D1"/>
+      <stop offset="70%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#E6D7C3"/>
+    </linearGradient>
+
+    <!-- Right Page Gradient -->
+    <linearGradient id="rightPageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6D7C3"/>
+      <stop offset="30%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#ECE0D1"/>
+    </linearGradient>
+
+    <!-- Gold Accent Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+
+    <!-- Magic Aura Glow -->
+    <radialGradient id="magicGlow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E0B36" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Moon Glow -->
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Card (Play Store Icon Container) -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Magical Glow Layer -->
+  <circle cx="256" cy="240" r="220" fill="url(#magicGlow)"/>
+
+  <!-- Moon in Upper Corner -->
+  <circle cx="390" cy="115" r="45" fill="url(#moonGlow)"/>
+  <path d="M 405 80 A 38 38 0 1 0 405 150 A 30 30 0 1 1 405 80 Z" fill="url(#goldGrad)" filter="url(#shadow)"/>
+
+  <!-- Sparkles & Stars -->
+  <!-- Star 1 -->
+  <path d="M 120 140 Q 120 155 105 155 Q 120 155 120 170 Q 120 155 135 155 Q 120 155 120 140 Z" fill="#FDE047" filter="url(#glow)"/>
+  <!-- Star 2 -->
+  <path d="M 380 230 Q 380 240 370 240 Q 380 240 380 250 Q 380 240 390 240 Q 380 240 380 230 Z" fill="#FFF" filter="url(#glow)"/>
+  <!-- Star 3 -->
+  <path d="M 160 250 Q 160 258 152 258 Q 160 258 160 266 Q 160 258 168 258 Q 160 258 160 250 Z" fill="#FDE047"/>
+  <!-- Small Star Dots -->
+  <circle cx="200" cy="110" r="3" fill="#FFF" opacity="0.9"/>
+  <circle cx="310" cy="130" r="4" fill="#FDE047" opacity="0.8"/>
+  <circle cx="90" cy="220" r="3" fill="#FFF" opacity="0.7"/>
+  <circle cx="430" cy="200" r="3.5" fill="#FDE047" opacity="0.9"/>
+  <circle cx="280" cy="90" r="2.5" fill="#FFF" opacity="0.8"/>
+
+  <!-- Magical Light Stream Rising from Book -->
+  <path d="M 256 310 C 230 220 310 180 256 120 C 220 160 270 220 256 310 Z" fill="url(#goldGrad)" opacity="0.25" filter="url(#glow)"/>
+
+  <!-- Open Story Book Group -->
+  <g filter="url(#shadow)">
+    <!-- Hardcover Base / Shadow Frame -->
+    <path d="M 86 350 C 130 365 240 365 256 335 C 272 365 382 365 426 350 L 436 240 C 390 255 272 255 256 230 C 240 255 122 255 76 240 Z" fill="#451A03"/>
+    <path d="M 90 358 C 134 373 242 373 256 345 C 270 373 378 373 422 358 L 430 248 C 386 263 270 263 256 238 C 242 263 126 263 82 248 Z" fill="url(#coverGrad)"/>
+
+    <!-- Left Book Pages Stack -->
+    <path d="M 94 340 C 135 352 235 352 252 328 L 252 222 C 235 244 135 244 94 232 Z" fill="#D4C5B9"/>
+    <!-- Left Top Main Page -->
+    <path d="M 98 335 C 138 346 235 346 254 322 L 254 216 C 235 238 138 238 98 227 Z" fill="url(#leftPageGrad)"/>
+
+    <!-- Right Book Pages Stack -->
+    <path d="M 418 340 C 377 352 277 352 260 328 L 260 222 C 277 244 377 244 418 232 Z" fill="#D4C5B9"/>
+    <!-- Right Top Main Page -->
+    <path d="M 414 335 C 374 346 277 346 258 322 L 258 216 C 277 238 374 238 414 227 Z" fill="url(#rightPageGrad)"/>
+
+    <!-- Spine / Center Shadow -->
+    <path d="M 253 216 L 259 216 L 259 324 L 253 324 Z" fill="#B45309" opacity="0.4"/>
+
+    <!-- Red Bookmark Ribbon -->
+    <path d="M 253 320 C 253 360 235 375 230 405 L 245 395 L 260 405 C 255 375 259 360 259 320 Z" fill="#E11D48" filter="url(#shadow)"/>
+    <circle cx="245" cy="395" r="4" fill="#FDE047"/>
+
+    <!-- Text / Illustration Magic Details on Left Page -->
+    <path d="M 125 255 C 150 260 210 260 230 248" stroke="#9A3412" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 125 273 C 150 278 210 278 230 266" stroke="#9A3412" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 125 291 C 150 296 210 296 230 284" stroke="#9A3412" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 125 309 C 150 314 190 314 210 304" stroke="#9A3412" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Magic Castle / Tree Silhouette rising from Right Page -->
+    <path d="M 285 285 L 285 240 L 293 232 L 301 240 L 301 285 Z" fill="#9333EA" opacity="0.2"/>
+    <path d="M 330 290 L 330 220 L 342 210 L 354 220 L 354 290 Z" fill="#7E22CE" opacity="0.25"/>
+    <path d="M 380 285 L 380 245 L 387 238 L 394 245 L 394 285 Z" fill="#9333EA" opacity="0.2"/>
+
+    <!-- Magic Sparkle Burst from Book Center -->
+    <path d="M 256 205 L 260 170 L 275 190 L 305 175 L 285 200 L 315 220 L 280 215 L 270 245 L 260 215 Z" fill="url(#goldGrad)" opacity="0.85" filter="url(#glow)"/>
+    <circle cx="256" cy="205" r="8" fill="#FFF" filter="url(#glow)"/>
+  </g>
+
+  <!-- Floating Magic Stars Rising -->
+  <path d="M 240 160 Q 240 172 228 172 Q 240 172 240 184 Q 240 172 252 172 Q 240 172 240 160 Z" fill="#FDE047" filter="url(#glow)"/>
+  <path d="M 285 130 Q 285 140 275 140 Q 285 140 285 150 Q 285 140 295 140 Q 285 140 285 130 Z" fill="#FFF" filter="url(#glow)"/>
+
+  <!-- App Title Banner at Bottom -->
+  <g filter="url(#shadow)">
+    <rect x="116" y="424" width="280" height="52" rx="26" fill="url(#goldGrad)"/>
+    <rect x="120" y="428" width="272" height="44" rx="22" fill="#1E0B36"/>
+    <text x="256" y="457" font-family="'Comic Sans MS', 'Montserrat', 'Segoe UI', sans-serif" font-weight="bold" font-size="22" fill="#FDE047" text-anchor="middle" letter-spacing="3">STORYBOOK</text>
+  </g>
+</svg>

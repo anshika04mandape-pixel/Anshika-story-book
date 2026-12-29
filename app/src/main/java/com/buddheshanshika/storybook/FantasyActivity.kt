@@ -1,5 +1,6 @@
-package com.example.storybook
+package com.buddheshanshika.storybook
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -55,7 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.storybook.ui.theme.StoryBookTheme
+import com.buddheshanshika.storybook.ui.theme.StoryBookTheme
 
 class FantasyActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,7 +64,15 @@ class FantasyActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StoryBookTheme {
-                FantasyStoriesScreen(onBack = { finish() })
+                FantasyStoriesScreen(
+                    onBack = {
+                        val intent = Intent(this, MainActivity::class.java).apply {
+                            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        }
+                        startActivity(intent)
+                        finish()
+                    }
+                )
             }
         }
     }
@@ -76,8 +85,12 @@ fun FantasyStoriesScreen(onBack: () -> Unit) {
     var searchQuery by remember { mutableStateOf("") }
     var favorites by remember { mutableStateOf(setOf<Int>()) }
 
-    BackHandler(enabled = selectedStory != null) {
-        selectedStory = null
+    BackHandler {
+        if (selectedStory != null) {
+            selectedStory = null
+        } else {
+            onBack()
+        }
     }
 
     val filteredStories = fantasyStories.filter { story ->

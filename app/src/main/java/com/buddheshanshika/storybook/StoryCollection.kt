@@ -1,4 +1,4 @@
-package com.example.storybook
+package com.buddheshanshika.storybook
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -1,8 +1,9 @@
-package com.example.storybook
+package com.buddheshanshika.storybook
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -26,7 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.storybook.ui.theme.StoryBookTheme
+import com.buddheshanshika.storybook.ui.theme.StoryBookTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +49,10 @@ fun StorybookApp() {
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("All") }
     var favorites by remember { mutableStateOf(setOf<Int>()) }
+
+    BackHandler(enabled = selectedStory != null) {
+        selectedStory = null
+    }
 
     val categories = listOf("All", "Fantasy", "Friendship", "Magic", "Adventure", "Bedtime")
 
